@@ -1,0 +1,400 @@
+<!DOCTYPE html>a
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palm Oil Post-Harvest Acidification Analytics</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for smooth mathematical animations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- MathJax for rendering gorgeous LaTeX mathematical equations -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header Navigation Bar -->
+    <header class="bg-emerald-900 text-white shadow-md border-b-4 border-amber-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">🌴</span>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">Agro-Product Bio-Analytics Portal</h1>
+                    <p class="text-xs text-emerald-200">SFP: Agro Product Technology — Mathematical Modeling Series</p>
+                </div>
+            </div>
+            <div class="bg-emerald-800 px-3 py-1.5 rounded-lg border border-emerald-700 text-xs text-amber-300 font-semibold tracking-wider uppercase">
+                Topic: Post-Harvest Lipolysis Dynamics (MPOB Standards)
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Scientific Problem & Formula Cards (5 cols) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- Bioscience Scenario Context -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="p-2 bg-amber-50 text-amber-700 rounded-lg text-lg">🧪</span>
+                    <h2 class="text-lg font-bold text-slate-950">The Bioscience Challenge</h2>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    In Malaysia's palm oil industry, <strong>Free Fatty Acid (FFA)</strong> accumulation is the primary chemical indicator of Fresh Fruit Bunch (FFB) degradation. 
+                    When oil palm cells are damaged or bruised post-harvest, endogenous <strong>lipase enzymes</strong> immediately initiate <em>lipolysis</em>—hydrolyzing triacylglycerols into glycerol and FFA.
+                </p>
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-lg mb-4">
+                    <p class="text-xs font-semibold text-amber-900 uppercase tracking-wider">Industrial Quality Threshold</p>
+                    <p class="text-xs text-amber-800 mt-1">
+                        To qualify as <strong>Premium Crude Palm Oil (CPO)</strong>, MPOB regulation dictates that FFA content <strong>must not exceed 5.0%</strong>. Beyond this, refinement costs skyrocket, and the oil is downgraded.
+                    </p>
+                </div>
+                <p class="text-xs text-slate-500">
+                    *Source Model: Structured off post-harvest holding metrics documented in the <em>Journal of Oil Palm Research (JOPR)</em>.
+                </p>
+            </div>
+
+            <!-- Mathematical Formulation -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="p-2 bg-emerald-50 text-emerald-700 rounded-lg text-lg">📐</span>
+                    <h2 class="text-lg font-bold text-slate-950">Mathematical Modeling</h2>
+                </div>
+                <p class="text-sm text-slate-600 mb-4">
+                    The accumulation of FFA over time $t$ (in hours) can be modeled using a cubic growth curve. This captures the initial enzyme lag phase, the rapid cellular breakdown phase, and the eventual biochemical saturation limit:
+                </p>
+                
+                <!-- Equations formatted in LaTeX -->
+                <div class="space-y-4 my-4 bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                    <div class="py-2 border-b border-slate-200">
+                        <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">Accumulation Model</span>
+                        <div class="text-sm sm:text-base font-semibold text-slate-800 mt-1">
+                            $$f(t) = -0.00003t^3 + 0.004t^2 + 0.05t + 0.8$$
+                        </div>
+                    </div>
+                    <div class="py-2">
+                        <span class="text-xs font-bold uppercase text-emerald-600 tracking-wider">Rate of Degradation (Derivative)</span>
+                        <div class="text-sm sm:text-base font-semibold text-emerald-800 mt-1">
+                            $$f'(t) = -0.00009t^2 + 0.008t + 0.05$$
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    By calculating the first derivative $f'(t)$, we obtain the <strong>instantaneous rate of FFA accumulation (% per hour)</strong>. This tells agro-processors exactly how fast the fruit is rotting at any given hour.
+                </p>
+            </div>
+        </section>
+
+        <!-- Right Column: Interactive Simulator & Live Output (7 cols) -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Simulator Chart Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-950 tracking-tight">FFA Acidification Dynamics</h2>
+                        <p class="text-xs text-slate-500">Interactive: Click anywhere on the curve to calculate the derivative $f'(t)$</p>
+                    </div>
+                    <button id="resetBtn" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors border border-slate-200 flex items-center gap-1.5">
+                        🔄 Reset Plot
+                    </button>
+                </div>
+
+                <!-- Canvas Wrapper -->
+                <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-slate-50 rounded-xl p-2 border border-slate-100">
+                    <canvas id="dynamicsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Live Calculation Display Card -->
+            <div id="outputCard" class="bg-gradient-to-br from-slate-900 to-emerald-950 text-white rounded-2xl p-6 shadow-md border-l-8 border-amber-500 transition-all duration-300 transform">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-emerald-800/60 pb-4 mb-4 gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Analysis State</span>
+                        <h3 class="text-lg font-bold text-amber-400" id="timeHeader">Click on the graph to analyze a time point</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 bg-emerald-800/80 rounded-full text-xs text-emerald-300 font-mono" id="coordBadge">t = --h</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" id="calcGrid">
+                    <!-- Function Output -->
+                    <div class="bg-emerald-900/40 p-4 rounded-xl border border-emerald-800/50">
+                        <span class="text-xs text-emerald-300 uppercase tracking-wider font-semibold block mb-1">FFA Concentration: $f(t)$</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-3xl font-extrabold tracking-tight" id="ffaVal">--</span>
+                            <span class="text-sm text-slate-300">% weight/weight</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed" id="ffaExplain">
+                            Click a coordinate point on the chart curve to load the mathematical calculations.
+                        </p>
+                    </div>
+
+                    <!-- Derivative Output -->
+                    <div class="bg-emerald-900/40 p-4 rounded-xl border border-emerald-800/50">
+                        <span class="text-xs text-emerald-300 uppercase tracking-wider font-semibold block mb-1">Acidification Rate: $f'(t)$</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-3xl font-extrabold text-amber-400 tracking-tight" id="rateVal">--</span>
+                            <span class="text-sm text-amber-200 font-semibold">% per hour</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed" id="rateExplain">
+                            The derivative measures the instantaneous velocity of the degradation process at this precise moment.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Layman Action Block -->
+                <div class="mt-6 pt-5 border-t border-emerald-800/60" id="actionBlock">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400 block mb-1">🏭 Industrial Processing Decision</span>
+                    <p class="text-sm text-slate-200 italic" id="laymanSummary">
+                        Select any hour point along the curve. The system will compute a post-harvest quality response plan tailored to Malaysian mill environments.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Reference block -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <div class="flex items-center gap-3">
+                <span class="text-lg">🇲🇾</span>
+                <div>
+                    <p class="font-semibold text-slate-300">Malaysia Agro-Product Tech Simulations</p>
+                    <p>Referenced to MPOB FFA Quality Standard Specifications</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <a href="https://mpob.gov.my" target="_blank" class="hover:text-white transition-colors underline">MPOB Portal</a>
+                <a href="https://jopr.mpob.gov.my" target="_blank" class="hover:text-white transition-colors underline">Journal of Oil Palm Research</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logic Controller and Charting Logic -->
+    <script>
+        // Mathematical Functions
+        // f(t) = -0.00003t^3 + 0.004t^2 + 0.05t + 0.8
+        function getFFA(t) {
+            return -0.00003 * Math.pow(t, 3) + 0.004 * Math.pow(t, 2) + 0.05 * t + 0.8;
+        }
+
+        // f'(t) = -0.00009t^2 + 0.008t + 0.05
+        function getRateOfChange(t) {
+            return -0.00009 * Math.pow(t, 2) + 0.008 * t + 0.05;
+        }
+
+        // Generate dynamic Tangent Line Dataset Points around selected t
+        function generateTangentPoints(selectedT, maxT) {
+            const y0 = getFFA(selectedT);
+            const slope = getRateOfChange(selectedT);
+            
+            // Generate a line segment extending ±12 hours around the point
+            const startT = Math.max(0, selectedT - 12);
+            const endT = Math.min(maxT, selectedT + 12);
+            
+            const tangentPoints = [];
+            for (let t = startT; t <= endT; t += 0.5) {
+                // Point-slope formula: y - y0 = m(t - t0) -> y = m(t - t0) + y0
+                const y = slope * (t - selectedT) + y0;
+                tangentPoints.push({ x: t, y: y });
+            }
+            return tangentPoints;
+        }
+
+        // DOM elements
+        const timeHeader = document.getElementById('timeHeader');
+        const coordBadge = document.getElementById('coordBadge');
+        const ffaVal = document.getElementById('ffaVal');
+        const rateVal = document.getElementById('rateVal');
+        const ffaExplain = document.getElementById('ffaExplain');
+        const rateExplain = document.getElementById('rateExplain');
+        const laymanSummary = document.getElementById('laymanSummary');
+        const resetBtn = document.getElementById('resetBtn');
+
+        // Setup Chart datasets
+        const hoursLabels = [];
+        const ffaDataPoints = [];
+        const totalHours = 72;
+
+        for (let t = 0; t <= totalHours; t += 1) {
+            hoursLabels.push(t);
+            ffaDataPoints.push({ x: t, y: getFFA(t) });
+        }
+
+        // Register custom drawing plugin for targeted visualization
+        const ctx = document.getElementById('dynamicsChart').getContext('2d');
+        let dynamicsChart;
+
+        function initializeChart() {
+            dynamicsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    datasets: [
+                        {
+                            label: 'FFA Accumulation Curve f(t)',
+                            data: ffaDataPoints,
+                            borderColor: '#059669', // Emerald-600
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.1,
+                            pointRadius: 0,
+                            pointHoverRadius: 6,
+                            pointHitRadius: 15,
+                        },
+                        {
+                            label: 'Tangent Line (Local Derivative f\'(t))',
+                            data: [],
+                            borderColor: '#f59e0b', // Amber-500
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            fill: false,
+                            pointRadius: 0,
+                            hidden: false
+                        },
+                        {
+                            label: 'Selected State',
+                            data: [],
+                            borderColor: '#d97706', // Amber-600
+                            backgroundColor: '#fbbf24', // Amber-400
+                            pointRadius: 6,
+                            pointHoverRadius: 8,
+                            showLine: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: "'Plus Jakarta Sans', sans-serif",
+                                    size: 11
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    if (context.datasetIndex === 0) {
+                                        return `Storage: ${context.parsed.x} hrs | FFA: ${context.parsed.y.toFixed(3)}%`;
+                                    }
+                                    return null;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            title: {
+                                display: true,
+                                text: 'Storage Period (Hours Post-Harvest)',
+                                color: '#1e293b',
+                                font: {
+                                    weight: 'bold',
+                                    family: "'Plus Jakarta Sans', sans-serif"
+                                }
+                            },
+                            min: 0,
+                            max: 72,
+                            ticks: {
+                                stepSize: 8
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Free Fatty Acids (FFA % w/w)',
+                                color: '#1e293b',
+                                font: {
+                                    weight: 'bold',
+                                    family: "'Plus Jakarta Sans', sans-serif"
+                                }
+                            },
+                            min: 0,
+                            max: 16
+                        }
+                    },
+                    onClick: (event, elements) => {
+                        // Support flexible clicks along the chart canvas area
+                        const canvasPosition = Chart.helpers.getRelativePosition(event, dynamicsChart);
+                        const dataX = dynamicsChart.scales.x.getValueForPixel(canvasPosition.x);
+                        
+                        if (dataX >= 0 && dataX <= totalHours) {
+                            updateSelectedPoint(Math.round(dataX));
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateSelectedPoint(t) {
+            const ffa = getFFA(t);
+            const rate = getRateOfChange(t);
+
+            // Update chart state
+            dynamicsChart.data.datasets[1].data = generateTangentPoints(t, totalHours);
+            dynamicsChart.data.datasets[2].data = [{ x: t, y: ffa }];
+            dynamicsChart.update();
+
+            // Update calculations panel UI elements
+            coordBadge.textContent = `t = ${t} hours`;
+            timeHeader.textContent = `Analysis at Storage Hour ${t}`;
+            ffaVal.textContent = ffa.toFixed(2);
+            rateVal.textContent = rate.toFixed(3);
+
+            // Context-specific educational bioscience and mathematical explanations
+            ffaExplain.innerHTML = `At hour <strong>${t}</strong>, total FFA composition is <strong>${ffa.toFixed(3)}%</strong>. This indicates the percentage of the palm oil lipid mass that has been uncoupled into free acids.`;
+            
+            rateExplain.innerHTML = `The slope of the tangent line is <strong>${rate.toFixed(4)}</strong>. At this exact point, FFA content is changing at a rate of <strong>${rate.toFixed(4)}%</strong> per hour.`;
+
+            // Industrial decision-making context based on current quality indices
+            let recommendation = "";
+            if (ffa <= 2.5) {
+                recommendation = `🟢 <strong>Premium Status (Safe):</strong> FFA is highly controlled at ${ffa.toFixed(2)}%. The enzymatic degradation rate is low (${rate.toFixed(3)}%/hr). The harvested fruit is fresh, cellular damage is minimal. Excellent feedstock for premium food processing.`;
+            } else if (ffa <= 5.0) {
+                recommendation = `🟡 <strong>Marginal Standard (Action Required):</strong> FFA has reached ${ffa.toFixed(2)}% with a mounting velocity of ${rate.toFixed(3)}% per hour. <strong>Act now!</strong> Oil must be milled immediately within Malaysian processing windows to prevent drop out of standard premium-export grades.`;
+            } else if (ffa <= 9.0) {
+                recommendation = `🟠 <strong>Quality Breach (Industrial Degradation):</strong> Critically high FFA level of ${ffa.toFixed(2)}%. The degradation velocity is heavy (${rate.toFixed(3)}%/hr). The lipases have saturated the mesocarp pulp. This batch will require extensive chemical de-acidification, reducing total refinement yield.`;
+            } else {
+                recommendation = `🔴 <strong>Severely Degraded (Milling Rejection):</strong> FFA stands at a disastrous ${ffa.toFixed(2)}%. Though the reaction speed begins to taper off (${rate.toFixed(3)}%/hr) due to cell dryness, structural quality parameters are lost. This material will be rejected by premium refineries and diverted to biodiesel or industrial-grade uses.`;
+            }
+            laymanSummary.innerHTML = recommendation;
+        }
+
+        // Setup Reset Action
+        resetBtn.addEventListener('click', () => {
+            dynamicsChart.data.datasets[1].data = [];
+            dynamicsChart.data.datasets[2].data = [];
+            dynamicsChart.update();
+
+            timeHeader.textContent = "Click on the graph to analyze a time point";
+            coordBadge.textContent = "t = --h";
+            ffaVal.textContent = "--";
+            rateVal.textContent = "--";
+            ffaExplain.innerHTML = "Click a coordinate point on the chart curve to load the mathematical calculations.";
+            rateExplain.innerHTML = "The derivative measures the instantaneous velocity of the degradation process at this precise moment.";
+            laymanSummary.innerHTML = "Select any hour point along the curve. The system will compute a post-harvest quality response plan tailored to Malaysian mill environments.";
+        });
+
+        // Initialize on window loading
+        window.onload = function() {
+            initializeChart();
+        }
+    </script>
+</body>
+</html>
